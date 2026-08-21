@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Heart Disease Prediction{% endblock %}
+{% block content %}<div class="page-content"><section class="error-page panel"><span>{{ code }}</span><h1>{{ title }}</h1><p>{{ message }}</p><a class="button primary" href="{{ url_for('main.dashboard') }}">Return to dashboard</a></section></div>{% endblock %}
+{% block anonymous_content %}<main class="login-page"><section class="error-page panel"><span>{{ code }}</span><h1>{{ title }}</h1><p>{{ message }}</p><a class="button primary" href="{{ url_for('auth.login') }}">Return to sign in</a></section></main>{% endblock %}

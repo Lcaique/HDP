@@ -1,0 +1,188 @@
+{
+  "project_title": "Heart Disease Prediction with Supervised Machine Learning Models",
+  "selection_rule": "Highest mean five-fold cross-validation AUROC on the training partition",
+  "selected_model": "Random Forest",
+  "dataset": {
+    "source_rows": 918,
+    "training_rows": 918,
+    "duplicates_removed": 0,
+    "predictor_count": 11,
+    "target_counts": {
+      "0": 410,
+      "1": 508
+    },
+    "implausible_zero_values_treated_as_missing": {
+      "RestingBP": 1,
+      "Cholesterol": 172
+    }
+  },
+  "split": {
+    "training_records": 734,
+    "test_records": 184,
+    "random_state": 42
+  },
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "cv": {
+        "accuracy": 0.83653,
+        "precision": 0.860338,
+        "recall": 0.844836,
+        "f1": 0.851619,
+        "roc_auc": 0.921953
+      },
+      "test": {
+        "accuracy": 0.875,
+        "precision": 0.89899,
+        "recall": 0.872549,
+        "f1": 0.885572,
+        "roc_auc": 0.93209,
+        "brier_score": 0.099787
+      },
+      "performance": {
+        "cross_validation_seconds": 0.105821,
+        "fit_seconds": 0.008228,
+        "inference_ms_per_record": 0.016017
+      },
+      "sex_group_audit": [
+        {
+          "group": "F",
+          "count": 38,
+          "accuracy": 0.894737,
+          "recall": 0.666667,
+          "false_positive_rate": 0.0625
+        },
+        {
+          "group": "M",
+          "count": 146,
+          "accuracy": 0.869863,
+          "recall": 0.885417,
+          "false_positive_rate": 0.16
+        }
+      ]
+    },
+    {
+      "name": "Random Forest",
+      "cv": {
+        "accuracy": 0.852884,
+        "precision": 0.859017,
+        "recall": 0.884282,
+        "f1": 0.869433,
+        "roc_auc": 0.930785
+      },
+      "test": {
+        "accuracy": 0.896739,
+        "precision": 0.88785,
+        "recall": 0.931373,
+        "f1": 0.909091,
+        "roc_auc": 0.928981,
+        "brier_score": 0.101696
+      },
+      "performance": {
+        "cross_validation_seconds": 4.962744,
+        "fit_seconds": 0.816153,
+        "inference_ms_per_record": 0.432011
+      },
+      "sex_group_audit": [
+        {
+          "group": "F",
+          "count": 38,
+          "accuracy": 0.947368,
+          "recall": 0.833333,
+          "false_positive_rate": 0.03125
+        },
+        {
+          "group": "M",
+          "count": 146,
+          "accuracy": 0.883562,
+          "recall": 0.9375,
+          "false_positive_rate": 0.22
+        }
+      ]
+    },
+    {
+      "name": "SVM",
+      "cv": {
+        "accuracy": 0.850163,
+        "precision": 0.865675,
+        "recall": 0.869497,
+        "f1": 0.866086,
+        "roc_auc": 0.912975
+      },
+      "test": {
+        "accuracy": 0.880435,
+        "precision": 0.877358,
+        "recall": 0.911765,
+        "f1": 0.894231,
+        "roc_auc": 0.93759,
+        "brier_score": 0.092556
+      },
+      "performance": {
+        "cross_validation_seconds": 0.230276,
+        "fit_seconds": 0.043943,
+        "inference_ms_per_record": 0.031517
+      },
+      "sex_group_audit": [
+        {
+          "group": "F",
+          "count": 38,
+          "accuracy": 0.947368,
+          "recall": 0.833333,
+          "false_positive_rate": 0.03125
+        },
+        {
+          "group": "M",
+          "count": 146,
+          "accuracy": 0.863014,
+          "recall": 0.916667,
+          "false_positive_rate": 0.24
+        }
+      ]
+    },
+    {
+      "name": "KNN",
+      "cv": {
+        "accuracy": 0.855596,
+        "precision": 0.862819,
+        "recall": 0.881813,
+        "f1": 0.871559,
+        "roc_auc": 0.91531
+      },
+      "test": {
+        "accuracy": 0.902174,
+        "precision": 0.911765,
+        "recall": 0.911765,
+        "f1": 0.911765,
+        "roc_auc": 0.941655,
+        "brier_score": 0.088
+      },
+      "performance": {
+        "cross_validation_seconds": 0.123177,
+        "fit_seconds": 0.006643,
+        "inference_ms_per_record": 0.025635
+      },
+      "sex_group_audit": [
+        {
+          "group": "F",
+          "count": 38,
+          "accuracy": 0.921053,
+          "recall": 0.666667,
+          "false_positive_rate": 0.03125
+        },
+        {
+          "group": "M",
+          "count": 146,
+          "accuracy": 0.89726,
+          "recall": 0.927083,
+          "false_positive_rate": 0.16
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Historical, modest-sized dataset; results may not generalise to current or diverse clinical populations.",
+    "The target represents dataset-defined heart-disease presence, not future cardiovascular risk.",
+    "Sex-group metrics are descriptive and are not evidence of fairness or clinical validity.",
+    "The prototype is not a diagnosis, treatment recommendation or certified medical device."
+  ]
+}

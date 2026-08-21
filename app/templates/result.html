@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Model result · Heart Disease Prediction{% endblock %}
+{% block content %}
+<div class="page-content result-page">
+  <header class="page-header"><div><p class="eyebrow">Assessment complete</p><h1>Model result</h1><p>{{ result.model_name }} using the trained, leakage-aware preprocessing pipeline.</p></div><a class="button primary" href="{{ url_for('main.assessment') }}">＋ New assessment</a></header>
+  <section class="result-card panel">
+    <div class="result-summary"><div class="risk-gauge {{ 'elevated' if result.classification else 'lower' }}" style="--gauge:{{ result.percentage * 3.6 }}deg"><div><strong>{{ result.percentage }}%</strong><span>model likelihood</span></div></div><div class="result-copy"><span class="classification {{ 'elevated' if result.classification else 'lower' }}">{{ 'Elevated' if result.classification else 'Lower' }} model likelihood</span><h2>The model classified this case in the {{ 'heart-disease' if result.classification else 'no-heart-disease' }} group.</h2><p>This value reflects similarity to patterns in the historical training dataset. It is not an individual diagnosis or a future-disease probability.</p><dl><div><dt>Model</dt><dd>{{ result.model_name }}</dd></div><div><dt>Threshold</dt><dd>50%</dd></div><div><dt>Input completeness</dt><dd>11 of 11</dd></div></dl></div></div>
+    <div class="analysis-block"><div><p class="eyebrow">Local sensitivity explanation</p><h2>Top five contributing inputs</h2><p>Each bar shows how much the probability changed compared with replacing that input by the dataset reference value. This is not a causal explanation.</p></div><div class="factor-list">{% for item in result.explanations %}<div class="factor"><div><span>{{ item.label }}: {{ item.value }}</span><strong class="{{ 'up' if item.contribution >= 0 else 'down' }}">{{ 'toward positive' if item.contribution >= 0 else 'toward negative' }}</strong></div><i><b class="{{ 'up' if item.contribution >= 0 else 'down' }}" style="width:{{ item.bar_width }}%"></b></i></div>{% endfor %}</div></div>
+    <div class="clinical-warning"><span>!</span><p><strong>Clinical safety notice</strong>This prototype complements professional judgement. Do not use this output for diagnosis, treatment or urgent-care decisions.</p></div>
+    <footer class="case-strip"><span>Demonstration case</span><strong>{{ record.Age }} years · {{ record.Sex }} · {{ record.ChestPainType }} · BP {{ record.RestingBP }} · Cholesterol {{ record.Cholesterol }}</strong><button id="print-summary" type="button">Print summary</button></footer>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Administration · Heart Disease Prediction{% endblock %}
+{% block content %}
+<div class="page-content"><header class="page-header"><div><p class="eyebrow">Administrator</p><h1>Access and audit</h1><p>Review prototype accounts and recent security-relevant events. Clinical inputs are not stored.</p></div></header><section class="admin-grid"><article class="panel"><h2>Users</h2><table><thead><tr><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.email }}</td><td>{{ user.role }}</td><td>{{ 'Active' if user.active else 'Disabled' }}</td></tr>{% endfor %}</tbody></table></article><article class="panel"><h2>Recent audit events</h2><table><thead><tr><th>Time</th><th>User</th><th>Event</th><th>Detail</th></tr></thead><tbody>{% for log in logs %}<tr><td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ log.user.email if log.user else 'Anonymous' }}</td><td>{{ log.event_type }}</td><td>{{ log.detail or '—' }}</td></tr>{% else %}<tr><td colspan="4">No audit events yet.</td></tr>{% endfor %}</tbody></table></article></section></div>
+{% endblock %}

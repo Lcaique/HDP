@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}New assessment · Heart Disease Prediction{% endblock %}
+{% block content %}
+<div class="page-content">
+  <header class="page-header"><div><p class="eyebrow">New assessment</p><h1>Clinical information</h1><p>Complete all fields using anonymised or demonstration values only.</p></div><a class="button secondary" href="{{ url_for('main.dashboard') }}">← Dashboard</a></header>
+  <form class="assessment-form" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <section class="form-section"><div class="section-intro"><span>01</span><div><h2>Prediction configuration</h2><p>Select the evaluated model used for this demonstration.</p></div></div><div class="form-grid"><label class="field"><span>{{ form.model_name.label.text }}</span>{{ form.model_name() }}{% for error in form.model_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label></div></section>
+    <section class="form-section"><div class="section-intro"><span>02</span><div><h2>Patient profile</h2><p>Basic demographic information.</p></div></div><div class="form-grid"><label class="field"><span>{{ form.age.label.text }}</span>{{ form.age(min=18,max=100,placeholder="54") }}<small>18–100 years</small>{% for error in form.age.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label><label class="field"><span>{{ form.sex.label.text }}</span>{{ form.sex() }}</label></div></section>
+    <section class="form-section"><div class="section-intro"><span>03</span><div><h2>Clinical measurements</h2><p>Resting observations and laboratory values.</p></div></div><div class="form-grid three">
+      <label class="field"><span>{{ form.chest_pain.label.text }}</span>{{ form.chest_pain() }}</label>
+      <label class="field"><span>{{ form.resting_bp.label.text }}</span>{{ form.resting_bp(min=60,max=240,placeholder="140") }}<small>mmHg</small>{% for error in form.resting_bp.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+      <label class="field"><span>{{ form.cholesterol.label.text }}</span>{{ form.cholesterol(min=50,max=700,placeholder="237") }}<small>mg/dL</small>{% for error in form.cholesterol.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+      <label class="field"><span>{{ form.fasting_bs.label.text }}</span>{{ form.fasting_bs() }}</label>
+      <label class="field"><span>{{ form.resting_ecg.label.text }}</span>{{ form.resting_ecg() }}</label>
+      <label class="field"><span>{{ form.max_hr.label.text }}</span>{{ form.max_hr(min=50,max=230,placeholder="130") }}<small>beats per minute</small>{% for error in form.max_hr.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+    </div></section>
+    <section class="form-section"><div class="section-intro"><span>04</span><div><h2>Exercise ECG</h2><p>Measurements recorded during exercise testing.</p></div></div><div class="form-grid three">
+      <label class="field"><span>{{ form.exercise_angina.label.text }}</span>{{ form.exercise_angina() }}</label>
+      <label class="field"><span>{{ form.oldpeak.label.text }}</span>{{ form.oldpeak(min=-3,max=7,step="0.1",placeholder="1.5") }}<small>Relative to rest</small>{% for error in form.oldpeak.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+      <label class="field"><span>{{ form.st_slope.label.text }}</span>{{ form.st_slope() }}</label>
+    </div></section>
+    <footer class="form-footer"><div><strong>Privacy reminder</strong><span>Do not enter names, identifiers or real patient information.</span></div>{{ form.submit(class_="button primary large") }}</footer>
+  </form>
+</div>
+{% endblock %}

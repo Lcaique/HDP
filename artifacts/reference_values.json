@@ -1,0 +1,13 @@
+{
+  "Age": 54.0,
+  "RestingBP": 130.0,
+  "Cholesterol": 237.0,
+  "MaxHR": 138.0,
+  "Oldpeak": 0.6,
+  "Sex": "M",
+  "ChestPainType": "ASY",
+  "FastingBS": 0,
+  "RestingECG": "Normal",
+  "ExerciseAngina": "N",
+  "ST_Slope": "Flat"
+}

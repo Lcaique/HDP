@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Heart Disease Prediction{% endblock %}
+{% block content %}
+<div class="page-content">
+  <header class="page-header"><div><p class="eyebrow">Clinical workspace</p><h1>Good morning, {{ current_user.role|title }}</h1><p>Review the project evidence or begin a new demonstration assessment.</p></div><a class="button primary" href="{{ url_for('main.assessment') }}">＋ New assessment</a></header>
+  {% if evaluation %}
+  <section class="stats-grid">
+    <article><span>Dataset records</span><strong>{{ evaluation.dataset.training_rows }}</strong><small>{{ evaluation.dataset.predictor_count }} clinical predictors</small></article>
+    <article><span>Models evaluated</span><strong>{{ evaluation.models|length }}</strong><small>Supervised classifiers</small></article>
+    {% set selected = evaluation.models|selectattr('name','equalto',evaluation.selected_model)|first %}
+    <article><span>Selected model</span><strong class="model-name">{{ evaluation.selected_model }}</strong><small>Highest training CV AUROC</small></article>
+    <article class="success"><span>Test accuracy</span><strong>{{ '%.1f'|format(selected.test.accuracy * 100) }}%</strong><small>Untouched holdout set</small></article>
+  </section>
+  <section class="dashboard-grid">
+    <article class="panel performance"><div class="panel-heading"><div><p class="eyebrow">Held-out evaluation</p><h2>Model accuracy comparison</h2></div><a href="{{ url_for('main.models') }}">View full metrics →</a></div><div class="bars">{% for model in evaluation.models %}<div><span>{{ model.name }}</span><i><b style="width:{{ model.test.accuracy * 100 }}%"></b></i><strong>{{ '%.1f'|format(model.test.accuracy * 100) }}%</strong></div>{% endfor %}</div><p class="method-note">Stratified 80/20 split. Preprocessing was fitted inside each training pipeline.</p></article>
+    <article class="panel dataset"><div class="panel-heading"><div><p class="eyebrow">Dataset profile</p><h2>Class distribution</h2></div><span class="status">Validated</span></div><div class="donut-row"><div class="donut"><strong>55.3%</strong><span>positive class</span></div><dl><div><dt>Heart disease</dt><dd>{{ evaluation.dataset.target_counts['1'] }}</dd></div><div><dt>No heart disease</dt><dd>{{ evaluation.dataset.target_counts['0'] }}</dd></div></dl></div><div class="quality"><span>✓ No duplicates</span><span>✓ Public anonymised data</span><span>! Zero values handled</span></div></article>
+    <article class="panel workflow"><div><p class="eyebrow light">Presentation workflow</p><h2>Run a complete sample assessment</h2><p>Enter all 11 predictors, choose a supervised model and review the strongest local sensitivity contributions.</p></div><a href="{{ url_for('main.assessment') }}">Start assessment →</a></article>
+    <article class="panel safety-card"><span class="shield">✓</span><div><p class="eyebrow">Safety boundary</p><h2>Decision support—not diagnosis</h2><p>The prototype complements clinical judgement. It does not diagnose disease, recommend treatment or replace a qualified professional.</p></div></article>
+  </section>
+  {% else %}<section class="empty panel"><h2>Model training required</h2><p>Run <code>python scripts/train_models.py</code> to create the evaluation evidence and prediction pipelines.</p></section>{% endif %}
+</div>
+{% endblock %}

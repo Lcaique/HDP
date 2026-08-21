@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Heart Disease Prediction{% endblock %}
+{% block anonymous_content %}
+<main class="login-page">
+  <section class="login-shell" aria-labelledby="login-title">
+    <aside class="welcome-panel">
+      <div class="welcome-copy"><p class="login-project-title">Heart Disease Prediction with Supervised Machine Learning Models.</p><h1>Welcome back.</h1></div>
+      <div class="safety-note"><span>✓</span>No identifiable or real patient data is stored.</div>
+    </aside>
+    <div class="signin-panel">
+      <div><p class="eyebrow">Authorised access</p><h2 id="login-title">Sign in</h2><p class="lead">Use your healthcare or administrator account to continue.</p></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <label for="email">Email address</label>{{ form.email(class_="text-input", placeholder="name@machinelearning.com.au", autocomplete="username") }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        <label for="password">Password</label>{{ form.password(class_="text-input", placeholder="Enter your password", autocomplete="current-password") }}{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        <div class="form-options"><label class="check">{{ form.remember() }} Remember me</label><span>Presentation access</span></div>
+        {{ form.submit(class_="primary-button") }}
+      </form>
+      {% if demo_mode %}<div class="demo-credentials"><strong>Clinician presentation account</strong><code>hdp@machinelearning.com.au</code><code>Hdpml@2026</code><span>Administrator credentials are documented in the README.</span></div>{% endif %}
+      <p class="authors">Caique Lima &amp; Faizaan Mohammed</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

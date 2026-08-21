@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure and explainable heart-disease screening-support prototype.">
+  <title>{% block title %}Heart Disease Prediction{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="app-brand" href="{{ url_for('main.dashboard') }}">
+      <span class="hdp-mark" aria-hidden="true">HDP</span>
+      <span><strong>Heart Disease Prediction</strong><small>Supervised Machine Learning Models</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="{{ 'active' if request.endpoint == 'main.dashboard' else '' }}" href="{{ url_for('main.dashboard') }}"><span>▦</span>Dashboard</a>
+      <a class="{{ 'active' if request.endpoint in ['main.assessment'] else '' }}" href="{{ url_for('main.assessment') }}"><span>▤</span>New assessment</a>
+      <a class="{{ 'active' if request.endpoint == 'main.models' else '' }}" href="{{ url_for('main.models') }}"><span>▥</span>Model performance</a>
+      <a class="{{ 'active' if request.endpoint == 'main.project' else '' }}" href="{{ url_for('main.project') }}"><span>ⓘ</span>Project &amp; safety</a>
+      {% if current_user.role == 'admin' %}<a class="{{ 'active' if request.endpoint == 'main.admin' else '' }}" href="{{ url_for('main.admin') }}"><span>⚙</span>Administration</a>{% endif %}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="account-card"><span class="avatar">{{ current_user.email[:2]|upper }}</span><span><strong>{{ current_user.role|title }}</strong><small>{{ current_user.email }}</small></span></div>
+      <form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="signout" type="submit"><span>⇥</span>Sign out</button></form>
+    </div>
+  </aside>
+  <button class="menu-scrim" id="menu-scrim" aria-label="Close menu"></button>
+  <main class="workspace">
+    <header class="mobile-bar"><button id="menu-button" type="button" aria-label="Open navigation">☰</button><span class="hdp-mark" aria-hidden="true">HDP</span><span class="mobile-brand-copy"><strong>Heart Disease Prediction</strong><small>Supervised Machine Learning Models</small></span></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block anonymous_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
